@@ -13,13 +13,13 @@
 <main class="wrap"><div class="intro"><div><h2>把每一筆投入，看得更清楚</h2><p>輸入案場條件，立即掌握包租的現金流、回本時間與年化報酬。</p></div></div><div class="layout">
 <section class="panel">
   <div class="section"><h3>案場基本資料</h3><div class="grid three">
-    <label>案場名稱<input id="projectName" value="新案場試算" maxlength="30"></label><label>房間數<input id="rooms" type="number" value="3" min="0"></label><label>客廳數<input id="living" type="number" value="1" min="0"></label><label>衛浴數<input id="bath" type="number" value="2" min="0"></label><label>坪數<input id="area" type="number" value="25" min="0" step="0.1"></label><label>預期合約期間（月）<input id="months" type="number" value="36" min="1"></label>
+    <label>案場名稱<input id="projectName" value="新案場試算" maxlength="30"></label><label>房間數<input id="rooms" type="number" value="3" min="0"></label><label>客廳數<input id="living" type="number" value="1" min="0"></label><label>衛浴數<input id="bath" type="number" value="2" min="0"></label><label>坪數<input id="area" type="number" value="25" min="0" step="0.1"></label><label>預期合約期間（月）<input id="months" type="number" value="60" min="1"></label>
   </div></div>
   <div class="section"><h3>收入與每月支出</h3><div class="grid">
-    <label>預期月租收入（租給房客）<input id="rent" type="number" value="42000" min="0"><div class="hint">未扣除空租前的月租</div></label><label>空租率（%）<input id="vacancy" type="number" value="5" min="0" max="100" step="0.1"><div class="hint">有效收入＝預期月租 ×（1－空租率）</div></label>
-    <label>每月支付大房東<input id="master" type="number" value="30000" min="0"></label><label>管理／代管成本<input id="management" type="number" value="2500" min="0"></label><label>修繕準備金<input id="reserve" type="number" value="1500" min="0"></label><label>行政／水電／網路<input id="admin" type="number" value="500" min="0"></label>
+    <label>預期月租收入（租給房客）<input id="rent" type="number" value="30000" min="0"><div class="hint">未扣除空租前的月租</div></label><label>空租率（%）<input id="vacancy" type="number" value="5" min="0" max="100" step="0.1"><div class="hint">有效收入＝預期月租 ×（1－空租率）</div></label>
+    <label>每月支付大房東<input id="master" type="number" value="11000" min="0"></label><label>管理／代管成本<input id="management" type="number" value="0" min="0"></label><label>修繕準備金<input id="reserve" type="number" value="0" min="0"></label><label>行政／水電／網路<input id="admin" type="number" value="0" min="0"></label>
   </div><div class="hint">可在下方加入其他每月固定支出。</div><div class="addon-list" id="monthlyExtras"></div><button type="button" class="secondary no-print" id="addMonthly">＋ 新增每月支出</button></div>
-  <div class="section"><h3>一次性投入與押金</h3><div class="grid"><label>仲介／開辦費<input id="agent" type="number" value="20000" min="0"></label><label>其他一次性成本<input id="otherOne" type="number" value="0" min="0"></label><label>支付大房東押金<input id="deposit" type="number" value="60000" min="0"><div class="hint">期末全額返還，影響期初資金占用</div></label><label>預計押金扣款<input id="depositDeduction" type="number" value="0" min="0"><div class="hint">若預計有扣款，會列為合約成本</div></label></div></div>
+  <div class="section"><h3>一次性投入與押金</h3><div class="grid"><label>仲介／開辦費<input id="agent" type="number" value="0" min="0"></label><label>其他一次性成本<input id="otherOne" type="number" value="0" min="0"></label><label>支付大房東押金<input id="deposit" type="number" value="0" min="0"><div class="hint">期末全額返還，影響期初資金占用</div></label><label>預計押金扣款<input id="depositDeduction" type="number" value="0" min="0"><div class="hint">若預計有扣款，會列為合約成本</div></label></div></div>
   <div class="section"><h3>整修與家具設備（單價維護）</h3><div class="reno-list" id="renovations"></div><div class="reno-summary"><span>整修與家具設備合計</span><strong id="renoGrandTotal">$0</strong></div><p class="hint">勾選才納入試算；單價、坪數或房間數調整後，合計會即時更新。</p></div>
   <div class="section no-print"><h3>儲存案場</h3><div class="savebar"><label>儲存名稱<input id="saveName" value="新案場試算" maxlength="30"></label><button type="button" id="saveBtn">儲存</button></div><div class="saved" id="savedProjects"></div></div>
 </section>
@@ -34,7 +34,7 @@
 </section></div></main>
 <script>
 const RENO=[
- ['地板','floor',2200,'單坪價格 × 坪數','area'],['油漆','paint',850,'單坪價格 × 坪數 × 1.5','paint'],['冷氣','ac',35000,'（房間數＋1）× 單價','roomsPlusOne'],['全室電燈','lights',20000,'固定單價','fixed'],['窗簾','curtain',15000,'固定單價','fixed'],['冰箱','fridge',15000,'固定單價','fixed'],['餐桌椅','dining',10000,'固定單價','fixed'],['沙發','sofa',20000,'固定單價','fixed'],['洗衣機','washer',7000,'固定單價','fixed'],['房間設備','bedroom',16000,'房間數 × 單價','rooms'],['茶几','table',5000,'固定單價','fixed'],['電視櫃','tvstand',5000,'固定單價','fixed'],['電視','tv',15000,'固定單價','fixed']
+ ['地板','floor',2200,'單坪價格 × 坪數','area'],['油漆','paint',700,'單坪價格 × 坪數 × 1.5','paint'],['冷氣','ac',27000,'（房間數＋1）× 單價','roomsPlusOne'],['全室電燈','lights',20000,'固定單價','fixed'],['窗簾','curtain',15000,'固定單價','fixed'],['冰箱','fridge',15000,'固定單價','fixed'],['餐桌椅','dining',10000,'固定單價','fixed'],['沙發','sofa',20000,'固定單價','fixed'],['洗衣機','washer',7000,'固定單價','fixed'],['熱水器','waterHeater',15000,'固定單價','fixed'],['飲水機','waterDispenser',15000,'固定單價','fixed'],['房間設備','bedroom',16000,'房間數 × 單價','rooms'],['茶几','table',5000,'固定單價','fixed'],['電視櫃','tvstand',5000,'固定單價','fixed'],['電視','tv',15000,'固定單價','fixed']
 ];
 const $=id=>document.getElementById(id), number=id=>Math.max(0,Number($(id).value)||0), money=n=>new Intl.NumberFormat('zh-TW',{style:'currency',currency:'TWD',maximumFractionDigits:0}).format(n), pct=n=>`${(n*100).toFixed(1)}%`;
 let monthlyExtra=0;
